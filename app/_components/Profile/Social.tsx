@@ -2,10 +2,14 @@ import { cn } from "@/app/lib/utils";
 import Link from "next/link";
 import { ReactNode } from "react";
 
-const Social = ({  href, className,children }: {  href: string; className: string,children:ReactNode }) => {
+const Social = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => {
   return (
-    <Link className={cn("border-2 p-1 hover:opacity-95 dark:border-secondary dark:text-secondary", className)} target="_blank" href={href}>
-      {" "}
+    <Link
+      className={cn("border-border border-2 p-1 hover:bg-secondary hover:text-accent transition-colors", className)}
+      target="_blank"
+      rel="noopener noreferrer"
+      href={href}
+    >
       {children}
     </Link>
   );

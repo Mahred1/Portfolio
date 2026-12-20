@@ -1,12 +1,30 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light;
   --background: #fbfaf8;
-  --foreground: #0E0D08;
+  --foreground: #0e0d08;
   --surface: #fefefe;
   --accent: #f77f00;
+  --accent-foreground: #0e0d08;
   --primary: #16181d;
   --secondary: #f2f1ee;
+  --muted-foreground: #5f5b52;
+  --border: #0e0d08;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #191713;
+  --foreground: #ece7dd;
+  --surface: #22201b;
+  --accent: #f77f00;
+  --accent-foreground: #0e0d08;
+  --primary: #2a2722;
+  --secondary: #2c2923;
+  --muted-foreground: #a6a095;
+  --border: #524d44;
 }
 
 @theme inline {
@@ -14,36 +32,45 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
   --font-inter: var(--font-inter);
   --font-mono: var(--font-mono);
   --breakpoint-xs: 430px;
-  
 }
 
-@layer components{
+@layer components {
   .btn-secondary {
-   @apply bg-background font-inter text-lg w-fit px-5 py-2.5 border-foreground border-3 text-primary flex gap-2
-
+    @apply bg-background font-inter text-lg w-fit px-5 py-2.5 border-border border-3 text-foreground flex gap-2;
   }
   .btn-primary {
-   @apply bg-foreground font-inter font-medium text-lg w-fit px-5 py-2.5 border-foreground border-3 text-secondary flex gap-2
-
-
+    @apply bg-foreground font-inter font-medium text-lg w-fit px-5 py-2.5 border-foreground border-3 text-background flex gap-2;
   }
- 
 }
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0d10 ;
-    --foreground: #fbfaf8;
-  }
-} */
 
 body {
- 
   font-family: inter, Helvetica, sans-serif;
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.brand-icon {
+  color: var(--brand-light, currentColor);
+}
+
+.dark .brand-icon {
+  color: var(--brand-dark, currentColor);
 }

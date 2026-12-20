@@ -16,13 +16,13 @@ const RecentReview = ({ name, description, position, company }: Props) => {
     );
   });
   return (
-    <div className="bg-surface dark:bg-primary dark:border-secondary dark:hover:bg-gray-700 border-foreground hover:bg-secondary flex flex-col gap-4 border-2 py-5 pr-4 pl-5 transition-colors ease-in">
+    <div className="bg-surface border-2 border-border hover:bg-secondary flex flex-col gap-4 py-5 pr-4 pl-5 transition-colors ease-in">
       <div className="flex gap-1">{stars}</div>
-      <p className="text-sm font-medium dark:text-gray-400">{`"${description}"`}</p>
-      <div className="dark:border-secondary border-foreground border"></div>
+      <p className="text-sm font-medium">{`"${description}"`}</p>
+      <div className="border-border border"></div>
       <div className="flex flex-col gap-0">
-        <h2 className="text-sm font-medium dark:text-gray-400">{name}</h2>
-        <p className="text-xs text-gray-600 dark:text-neutral-500">
+        <h2 className="text-sm font-medium">{name}</h2>
+        <p className="text-xs text-muted-foreground">
           {position.toUpperCase()}, {company}
         </p>
       </div>

@@ -1,64 +1,102 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';
+type ResolvedTheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
 
-function getSystemTheme(): 'light' | 'dark' {
+function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'light';
   return window.matchMedia('(prefers-color-scheme: dark)').matches
     ? 'dark'
     : 'light';
 }
 
-function applyTheme(resolved: 'light' | 'dark') {
-  const root = document.documentElement;
-  root.classList.toggle('dark', resolved === 'dark');
+function getStoredTheme(): Theme {
+  if (typeof window === 'undefined') return 'system';
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored === 'light' || stored === 'dark' || stored === 'system'
+      ? stored
+      : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function getResolvedTheme(): ResolvedTheme {
+  if (typeof document === 'undefined') return 'light';
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function applyTheme(resolved: ResolvedTheme) {
+  document.documentElement.classList.toggle('dark', resolved === 'dark');
+}
+
+const listeners = new Set<() => void>();
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+let globalListenersAttached = false;
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+
+  if (typeof window !== 'undefined' && !globalListenersAttached) {
+    globalListenersAttached = true;
+
+    // Follow system theme changes while the preference is 'system'
+    window
+      .matchMedia('(prefers-color-scheme: dark)')
+      .addEventListener('change', (e) => {
+        if (getStoredTheme() === 'system') {
+          applyTheme(e.matches ? 'dark' : 'light');
+          emit();
+        }
+      });
+
+    // Keep tabs in sync when the preference changes elsewhere
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORAGE_KEY) return;
+      const stored = getStoredTheme();
+      applyTheme(stored === 'system' ? getSystemTheme() : stored);
+      emit();
+    });
+  }
+
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function useTheme() {
   // 'theme' is what the user picked (or 'system' by default)
-  const [theme, setThemeState] = useState<Theme>('system');
+  const theme = useSyncExternalStore(subscribe, getStoredTheme, () => 'system');
   // 'resolvedTheme' is the actual light/dark applied to the DOM
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
-  const [mounted, setMounted] = useState(false);
-
-  // Init on mount: read saved preference, or fall back to system
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const initial = stored ?? 'system';
-    setThemeState(initial);
-
-    const resolved = initial === 'system' ? getSystemTheme() : initial;
-    setResolvedTheme(resolved);
-    applyTheme(resolved);
-    setMounted(true);
-  }, []);
-
-  // Listen for system theme changes while in 'system' mode
-  useEffect(() => {
-    if (theme !== 'system') return;
-
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = (e: MediaQueryListEvent) => {
-      const resolved = e.matches ? 'dark' : 'light';
-      setResolvedTheme(resolved);
-      applyTheme(resolved);
-    };
-
-    mql.addEventListener('change', handler);
-    return () => mql.removeEventListener('change', handler);
-  }, [theme]);
+  const resolvedTheme = useSyncExternalStore(
+    subscribe,
+    getResolvedTheme,
+    () => 'light',
+  );
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
-    localStorage.setItem(STORAGE_KEY, next);
-
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage failures (e.g. private browsing); still apply the theme
+    }
     const resolved = next === 'system' ? getSystemTheme() : next;
-    setResolvedTheme(resolved);
     applyTheme(resolved);
+    emit();
   }, []);
 
   const toggleTheme = useCallback(() => {

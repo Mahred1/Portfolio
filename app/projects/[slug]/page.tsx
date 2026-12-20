@@ -1,10 +1,11 @@
 import StackTag from '@/app/_components/StackTag';
 import { client } from '@/app/sanity/client';
+import { PROJECT_QUERY } from '@/app/sanity/queries';
 import { createImageUrlBuilder, SanityImageSource } from '@sanity/image-url';
 import { SanityDocument } from 'next-sanity';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
-const PROJECT_QUERY = `*[_type == "project" && slug.current == $slug][0]`;
 const { projectId, dataset } = client.config();
 const urlFor = (source: SanityImageSource) =>
   projectId && dataset
@@ -18,14 +19,19 @@ const page = async({
   params: Promise<{ slug: string }>;
 }) => {
 
-     const project = await client.fetch<SanityDocument>(PROJECT_QUERY, await params, options);
+  const project = await client.fetch<SanityDocument>(PROJECT_QUERY, await params, options);
+
+  if (!project) {
+    notFound();
+  }
+
   const projectImageUrl = project.image
     ? urlFor(project.image)?.width(550).height(310).url()
     : null;
 
   return (
-     <main className="container mx-auto min-h-screen max-w-3xl p-8 flex flex-col gap-3">
-      <Link href="/" className="hover:underline font-medium">
+    <main className="w-full max-w-3xl px-5 py-6 flex flex-col gap-3">
+      <Link href="/projects" className="text-muted-foreground hover:text-foreground font-medium transition-colors">
         ← Back to projects
       </Link>
       {projectImageUrl && (
@@ -33,21 +39,22 @@ const page = async({
         <img
           src={projectImageUrl}
           alt={project.title}
-          className="aspect-video rounded-md"
+          className="aspect-video border-2 border-border"
           width="550"
           height="310"
         />
       )}
       <h1 className="text-4xl font-bold mb-4">{project.title}</h1>
-      <div className="prose">
-        <div className='flex items-center gap-2'>
-
-       {project.stack && project.stack.map((tag:string)=><StackTag key={tag} src={`/icons/${tag.toLowerCase()}.svg`}>{tag}</StackTag>)}
+      <div>
+        <div className='flex items-center gap-2 flex-wrap'>
+          {project.stack && project.stack.map((tag: string) => (
+            <StackTag key={tag}>{tag}</StackTag>
+          ))}
         </div>
-        <p className='mt-4'>{project.description}</p>
+        <p className='mt-4 text-muted-foreground leading-relaxed'>{project.description}</p>
       </div>
     </main>
-  )
+  );
 }
 
-export default page
+export default page;

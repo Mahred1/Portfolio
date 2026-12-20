@@ -19,15 +19,15 @@ export default function Home() {
       {/* Hero Section */}
       <section className="mt-6 flex w-full flex-col items-start gap-5 px-4">
         {/* Date */}
-        <div className="flex items-center dark:text-neutral-600 gap-1 font-mono text-sm tracking-tighter">
-          <div className="bg-accent  h-2 w-2"></div>Now / {year}
+        <div className="flex items-center gap-1 font-mono text-sm tracking-tighter text-muted-foreground">
+          <div className="bg-accent h-2 w-2"></div>Now / {year}
         </div>
         <div className="flex flex-col gap-2">
-          <div className="text-foreground dark:text-secondary text-4xl font-bold sm:text-5xl">
+          <h1 className="text-foreground text-4xl font-bold sm:text-5xl">
             I build web products <br /> that{" "}
             <span className="text-accent">do the work </span> for people.
-          </div>
-          <p className="max-w-[620] text-lg text-gray-600 dark:text-gray-400">
+          </h1>
+          <p className="max-w-[620] text-lg text-muted-foreground">
             I&apos;m a full-stack developer who treats engineering as a craft
             and shipping as a habit. For the last three years I&apos;ve helped
             startups and small teams take ideas from whiteboard to production.
@@ -57,7 +57,7 @@ export default function Home() {
               </svg>
             </Button>
             <Button href="/reviews"
-              className="text-md justify-center px-3 py-1"
+              className="text-base justify-center px-3 py-1"
               text="Read Reviews"
               type="secondary"
             ></Button>
@@ -71,18 +71,18 @@ export default function Home() {
         {/* header */}
         <div className="flex flex-col gap-1">
           <div className="flex flex-col gap-0">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">01</p>
-            <h1 className="font-inter text-2xl font-semibold dark:text-secondary">
+            <p className="font-mono text-xs text-muted-foreground">01</p>
+            <h2 className="font-inter text-2xl font-semibold">
               Featured Projects
-            </h1>
+            </h2>
           </div>
 
-          <div className="boder-foreground flex items-end justify-between dark:border-secondary border-b-2 pb-3">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+          <div className="flex items-end justify-between border-b-2 border-border pb-3">
+            <p className="text-sm text-muted-foreground">
               A small selection. Full archive in the Projects tab.
             </p>
-            <Link className="flex items-end gap-1" href={"/projects"}>
-              <span className="font-mono text-sm font-medium uppercase dark:text-gray-400">
+            <Link className="flex items-end gap-1 text-foreground hover:text-accent transition-colors" href={"/projects"}>
+              <span className="font-mono text-sm font-medium uppercase">
                 All work
               </span>
               <svg
@@ -95,7 +95,7 @@ export default function Home() {
                 strokeWidth="1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="lucide dark:stroke-gray-400 lucide-arrow-up-right-icon lucide-arrow-up-right mt-1"
+                className="lucide lucide-arrow-up-right-icon lucide-arrow-up-right mt-1"
               >
                 <path d="M7 7h10v10" />
                 <path d="M7 17 17 7" />
@@ -115,15 +115,15 @@ export default function Home() {
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="boder-foreground dark:border-secondary flex items-end justify-between border-b-2 pb-2.5">
+          <div className="flex items-end justify-between border-b-2 border-border pb-2.5">
             <div className="flex flex-col gap-0">
-              <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">02</p>
-              <h1 className="font-inter dark:text-secondary text-2xl font-semibold">
+              <p className="font-mono text-xs text-muted-foreground">02</p>
+              <h2 className="font-inter text-2xl font-semibold">
                 Recent Reviews
-              </h1>
+              </h2>
             </div>
-            <Link className="flex items-end gap-1 dark:text-gray-400" href={"/reviews"}>
-              <span className="font-mono text-sm  font-medium uppercase">
+            <Link className="flex items-end gap-1 text-foreground hover:text-accent transition-colors" href={"/reviews"}>
+              <span className="font-mono text-sm font-medium uppercase">
                 All reviews
               </span>
               <svg
@@ -156,11 +156,11 @@ export default function Home() {
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="border-forgrounde dark:border-secondary flex flex-col gap-0 border-b-2 pb-2.5">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">03</p>
+          <div className="border-border flex flex-col gap-0 border-b-2 pb-2.5">
+            <p className="font-mono text-xs text-muted-foreground">03</p>
             <div className="flex flex-col gap-0">
-              <h1 className="font-inter text-2xl font-semibold dark:text-secondary">Stack</h1>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <h2 className="font-inter text-2xl font-semibold">Stack</h2>
+              <span className="text-sm text-muted-foreground">
                 The tools I reach for, organised by where they live.
               </span>
             </div>
@@ -174,13 +174,12 @@ export default function Home() {
               index={index}
               key={domain}
               stack={stack}
-              src={"/icons/" + domain.toLowerCase() + ".svg"}
             >
               {domain}
             </StackCard>
           ))}
 
-         
+
         </ul>
       </section>
 
@@ -189,11 +188,11 @@ export default function Home() {
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="border-forgrounde flex flex-col gap-0 border-b-2 pb-2.5 dark:border-secondary">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">04</p>
+          <div className="border-border flex flex-col gap-0 border-b-2 pb-2.5">
+            <p className="font-mono text-xs text-muted-foreground">04</p>
             <div className="flex flex-col gap-0">
-              <h1 className="font-inter text-2xl font-semibold dark:text-secondary">Experience</h1>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <h2 className="font-inter text-2xl font-semibold">Experience</h2>
+              <span className="text-sm text-muted-foreground">
                 Three years of shipping. Most recent first.
               </span>
             </div>
@@ -219,11 +218,11 @@ export default function Home() {
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="border-forgrounde dark:border-secondary flex flex-col gap-0 border-b-2 pb-2.5">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">05</p>
+          <div className="border-border flex flex-col gap-0 border-b-2 pb-2.5">
+            <p className="font-mono text-xs text-muted-foreground">05</p>
             <div className="flex flex-col gap-0">
-              <h1 className="font-inter text-2xl font-semibold dark:text-secondary">Education</h1>
-              <span className="text-sm dark:text-gray-400 text-gray-600">
+              <h2 className="font-inter text-2xl font-semibold">Education</h2>
+              <span className="text-sm text-muted-foreground">
                 Formal schooling and exchanges.
               </span>
             </div>
@@ -249,14 +248,14 @@ export default function Home() {
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="border-forgrounde dark:border-secondary flex flex-col gap-0 border-b-2 pb-2.5">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">06</p>
+          <div className="border-border flex flex-col gap-0 border-b-2 pb-2.5">
+            <p className="font-mono text-xs text-muted-foreground">06</p>
             <div className="flex flex-col gap-0">
-              <h1 className="font-inter text-2xl font-semibold dark:text-secondary">
+              <h2 className="font-inter text-2xl font-semibold">
                 Certificates
-              </h1>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
-                Verified credentials and coursework. click to view.
+              </h2>
+              <span className="text-sm text-muted-foreground">
+                Verified credentials and coursework. Click to view.
               </span>
             </div>
           </div>
@@ -271,18 +270,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Certificates Section */}
+      {/* Achievements Section */}
 
       <section className="mt-10 px-4">
         {/* header */}
         <div className="flex flex-col gap-1">
-          <div className="border-forgrounde dark:border-secondary flex flex-col gap-0 border-b-2 pb-3">
-            <p className="font-mono text-xs text-gray-600 dark:text-neutral-500">07</p>
+          <div className="border-border flex flex-col gap-0 border-b-2 pb-3">
+            <p className="font-mono text-xs text-muted-foreground">07</p>
             <div className="flex flex-col gap-0">
-              <h1 className="font-inter dark:text-secondary text-2xl font-semibold">
+              <h2 className="font-inter text-2xl font-semibold">
                 Achievements
-              </h1>
-              <span className="text-sm dark:text-gray-400 text-gray-600">
+              </h2>
+              <span className="text-sm text-muted-foreground">
                 Recognition, talks and milestones.
               </span>
             </div>

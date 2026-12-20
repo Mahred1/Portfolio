@@ -7,16 +7,16 @@ import Social from "./Social";
 const ProfileCard = () => {
   return (
     // container
-    <div className="border-foreground transition-colors ease-in dark:bg-primary bg-surface mx-3 mt-3 min-w-[95%]  sm:mx-auto lg:hidden">
+    <div className="bg-surface transition-colors ease-in mx-3 mt-3 sm:mx-auto lg:hidden">
       {/* top container */}
-      <div className="flex gap-3 dark:border-secondary border-2">
+      <div className="flex gap-3 border-2 border-border">
         {/* Image */}
         <div className="relative w-35 sm:w-35">
           {/* Availability */}
 
-          <div className="bg-surface dark:bg-foreground dark:text-secondary border-foreground absolute top-1 left-1 z-3 flex h-fit w-fit items-center gap-2 border-2 px-2 py-0.5 font-mono text-xs font-medium sm:left-1.5">
+          <div className="bg-surface text-foreground border-border absolute top-1 left-1 z-3 flex h-fit w-fit items-center gap-2 border-2 px-2 py-0.5 font-mono text-xs font-medium sm:left-1.5">
             <div className="bg-accent h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 md:h-2.5 md:w-2.5" />
-            <span className="sm:text-sm md:text-base">open</span>
+            <span className="sm:text-sm md:text-base">Available</span>
           </div>
 
           <Image
@@ -30,20 +30,20 @@ const ProfileCard = () => {
         <div className="flex flex-col justify-center gap-4 pt-2 pb-3 text-sm md:pr-2">
           {/* headelines & description */}
           <div className="flex flex-col gap-1">
-            <p className="font-mono dark:text-neutral-500 text-sm tracking-tight">
+            <p className="font-mono text-muted-foreground text-sm tracking-tight">
               {"//Engineer .  01"}
             </p>
-            <h2 className="font-inter dark:text-secondary text-xl font-semibold sm:text-2xl md:text-2xl">
+            <h2 className="font-inter text-xl font-semibold sm:text-2xl md:text-2xl">
               Mahfuz Redwan
             </h2>
-            <p className="text-base sm:max-w-[350] dark:text-gray- sm:text-base sm:leading-5 md:max-w-full  text-neutral-500">
+            <p className="text-base sm:max-w-[350] sm:leading-5 md:max-w-full text-muted-foreground">
               Full-stack developer building fast web products and automated
               workflows.
             </p>
           </div>
 
           {/* location*/}
-          <div className="flex items-center gap-1 font-mono text-sm sm:text-[14px] dark:text-neutral-500   text-gray-500">
+          <div className="flex items-center gap-1 font-mono text-sm sm:text-[14px] text-muted-foreground">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -59,7 +59,7 @@ const ProfileCard = () => {
               <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>Adiss Ababa,ET - UTC+3</span>
+            <span>Addis Ababa, ET - UTC+3</span>
           </div>
 
           {/* buttons & social links */}
@@ -161,7 +161,6 @@ const ProfileCard = () => {
                   strokeWidth="1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  
                 >
                   <path
                     fill="none"

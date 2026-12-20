@@ -4,7 +4,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ProfileCard from "./_components/Profile/ProfileCard";
 import ProfileCardVertical from "./_components/Profile/ProfileCardVertical";
-import Navbar from "./_components/navigation/Navbar";
+import Navbar from "./_components/Navigation/Navbar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -47,8 +47,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col ">
-        <div className="w-full lg:flex justify-center dark:bg-foreground transition-colors ease-in bg-secondary gap-3 lg:gap-10">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        <div className="w-full lg:flex justify-center bg-secondary dark:bg-background transition-colors ease-in gap-3 lg:gap-10">
           <aside className="flex-none mt-4 overflow-y-auto lg:sticky top-6 lg:h-dvh ">
             <ProfileCardVertical />
           </aside>

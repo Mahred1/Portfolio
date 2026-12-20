@@ -6,25 +6,24 @@ type Props = {
   children?: ReactNode;
   type: "primary" | "secondary";
   text?: string;
- href:string,
-  className: string;
+  href: string;
+  className?: string;
 };
 
-const baseStyle = "font-inter text-md w-fit px-2 py-1 flex gap-1 items-center max-h-fit hover:opacity-85 hover:cursor-pointer";
+const baseStyle =
+  "font-inter text-base w-fit px-2 py-1 flex gap-1 items-center max-h-fit transition-opacity hover:opacity-85 hover:cursor-pointer";
 
 const variants = {
-  primary: "bg-foreground dark:bg-secondary dark:border-secondary dark:text-foreground  font-medium  border-foreground border-2 text-secondary  ",
-  secondary: "bg-surface dark:bg-primary dark:text-secondary dark:border-secondary  border-foreground border-2 text-primary",
+  primary: "bg-foreground text-background border-2 border-foreground font-medium",
+  secondary: "bg-surface text-foreground border-2 border-border",
 };
 
-const Button = ({ children, type,href, text, className }: Props) => {
+const Button = ({ children, type, href, text, className }: Props) => {
   return (
-    <Link href={href}> <button className={cn(baseStyle, variants[type], className)}>
+    <Link href={href} className={cn(baseStyle, variants[type], className)}>
       {children}
-      <span >{text}</span>
-    </button>
+      <span>{text}</span>
     </Link>
-   
   );
 };
 

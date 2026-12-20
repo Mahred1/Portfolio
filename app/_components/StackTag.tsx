@@ -1,13 +1,20 @@
-import Image from "next/image";
-import React from "react";
+import StackIcon from "./StackIcon";
+import { cn } from "../lib/utils";
+
 type Props = {
   children: string;
-  src:string
+  className?: string;
 };
-const StackTag = ({ children,src }: Props) => {
+
+const StackTag = ({ children, className }: Props) => {
   return (
-    <div className="flex gap-2 border-2 da bg-surface dark:bg-primary dark:border-neutral-700 px-2 py-1 font-mono text-xs  border-gray-300">
-      <Image src={src} alt={children} width={18} height={18} />
+    <div
+      className={cn(
+        "flex items-center gap-2 border-2 border-border bg-surface px-2 py-1 font-mono text-xs",
+        className,
+      )}
+    >
+      <StackIcon name={children} />
       {children}
     </div>
   );
