@@ -1,0 +1,89 @@
+{
+  "skills": {
+    "content-experimentation-best-practices": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "7bdce53eb54950f5403c00931167c7fa0b33f0b4bd0eefc207d1043a36df626c",
+      "skillPath": "skills/content-experimentation-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "content-modeling-best-practices": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "5cacac21174e773cae8e74ecdc2ad41f6d9fcd4ce467f80773d234f439778f56",
+      "skillPath": "skills/content-modeling-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "portable-text-conversion": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "b9af301219af0a93707340e6120b2984037f32a512742cbf0a500a8031de75e3",
+      "skillPath": "skills/portable-text-conversion/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "portable-text-serialization": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "53d298581e63c4cf36ef7ac3b51e15fdaa065b17ea38ed5f65147fba24b85bde",
+      "skillPath": "skills/portable-text-serialization/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-best-practices": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "24a5530335e1f0ac3da122288d8d327fc4c5c19f4e99d6e3376c366944ed9b46",
+      "skillPath": "skills/sanity-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-form-component-suspense": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "81e08a49deffdc6e2dc27ad4c5c5b829b8856d87cea10a0b9aa0c1947a72ad0b",
+      "skillPath": "skills/sanity-form-component-suspense/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-migration": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "d84d5402cbf84550222d377ed21f2eb2b7f784b2d15663609e7fe2cc3dbb072e",
+      "skillPath": "skills/sanity-migration/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-singletons": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "6eb4e2f1fd1851232df1e7da38563bbaf07707e0674eac5de0de23e199f11710",
+      "skillPath": "skills/sanity-singletons/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-studio-listeners": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "188e95ae261ae303cb2cb45c8d22ef7cf3d73df66f1680270f44fe6a954a46e5",
+      "skillPath": "skills/sanity-studio-listeners/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-studio-upgrade": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "c5216cb6f32d376f7fd3743112ac07f02375d44c3e57da4822c510568514c98a",
+      "skillPath": "skills/sanity-studio-upgrade/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "sanity-studio-v7-migration": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "f60541fe20fab47aa78a90174b750ecd51108f2abca60b0b991e296d4871de1a",
+      "skillPath": "skills/sanity-studio-v7-migration/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "seo-aeo-best-practices": {
+      "commit": "535d0f7f665131857b25ade4747bb648e00355b3",
+      "computedHash": "3dd0a23b819eb148b81ebc609dfe0827491018591afc0c35dc0401013300b5a1",
+      "skillPath": "skills/seo-aeo-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
